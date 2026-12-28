@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.1] - 2026-12-28
+
+### Changed
+
+- twig/twig upgraded to 3.32.1, geoip2/geoip2 to 3.5.0, twbs/bootstrap to 5.3.9, along with their dependencies
+- Docker image is now based on php:8.5.14-fpm-alpine3.24
+- Composer 2.11.4 in the Dockerfile, CI and README
+
+### Fixed
+
+- CI: container smoke test failed at random when checking the HTML page
+
+### Security
+
+- twig/twig 3.32.1 fixes 13 advisories that affect the version shipped in 2.0.0, one of them high severity: CVE-2026-133763 to CVE-2026-133768, CVE-2026-133770 to CVE-2026-133772 and CVE-2026-156285 to CVE-2026-156288
+
 ## [2.0.0] - 2026-11-07
 
 ### Added
