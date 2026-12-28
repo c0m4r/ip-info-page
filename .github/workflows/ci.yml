@@ -39,11 +39,11 @@ jobs:
       # composer.json requires PHP ^8.5.12, so the install step fails on anything older.
       # Composer itself is checksum-verified; keep this in sync with the README.
       - name: Setup PHP
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           php-version: '8.5'
           coverage: none
-          tools: composer:2.11.1@sha256:6f1b891e1d4927d62740276c540fb490e47689e19e102c49e8da849794882f8c
+          tools: composer:2.11.4@sha256:564e8ef1c09f08d3e3244b652e61379ee5153a8ea014debce0490ac9f81ec8de
 
       - name: Validate composer.json and composer.lock
         run: composer validate --strict
@@ -112,7 +112,7 @@ jobs:
       - name: Run zizmor
         uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
         with:
-          version: 1.32.0
+          version: 1.33.1
           advanced-security: false
           annotations: true
 

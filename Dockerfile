@@ -1,17 +1,17 @@
 # check=error=true
 
 # Base images are pinned by tag *and* digest; Dependabot bumps both together.
-FROM composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0 AS composer
+FROM composer:2.11.4@sha256:e9b7acaf51666397cca0df2e570b7e1bf01a3bb8154737244025b6e215baaa0e AS composer
 
 # Build stage: install exactly what composer.lock pins (plugins are disabled in composer.json)
-FROM php:8.5.13-fpm-alpine3.24@sha256:51414d5291758fe27f58a64c7e8a078465d32cc7dcef7bda803f5b36019802e0 AS vendor
+FROM php:8.5.14-fpm-alpine3.24@sha256:b572e5f3b5aed06301919cdff705f1ce8e26a2f80cba4ae2533b9a81829cfdd0 AS vendor
 COPY --from=composer /usr/bin/composer /usr/bin/composer
 WORKDIR /build
 COPY composer.json composer.lock ./
 RUN COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --no-interaction --no-progress --prefer-dist --optimize-autoloader
 
 # Runtime stage: nginx + PHP-FPM, both running as the unprivileged www-data user
-FROM php:8.5.13-fpm-alpine3.24@sha256:51414d5291758fe27f58a64c7e8a078465d32cc7dcef7bda803f5b36019802e0
+FROM php:8.5.14-fpm-alpine3.24@sha256:b572e5f3b5aed06301919cdff705f1ce8e26a2f80cba4ae2533b9a81829cfdd0
 RUN apk add --no-cache nginx~1.30 \
   && cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 COPY .docker/php/zz-ipp.ini "$PHP_INI_DIR/conf.d/"

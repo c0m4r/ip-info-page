@@ -51,8 +51,8 @@ IP Info page with geoip detection. Written in PHP, built with Twig, Bootstrap an
 ```bash
 git clone https://github.com/c0m4r/ip-info-page.git
 cd ip-info-page
-curl -fsSLO https://getcomposer.org/download/2.11.1/composer.phar
-echo "6f1b891e1d4927d62740276c540fb490e47689e19e102c49e8da849794882f8c  composer.phar" | sha256sum -c || rm -f composer.phar
+curl -fsSLO https://getcomposer.org/download/2.11.4/composer.phar
+echo "564e8ef1c09f08d3e3244b652e61379ee5153a8ea014debce0490ac9f81ec8de  composer.phar" | sha256sum -c || rm -f composer.phar
 php composer.phar install --no-dev --no-interaction
 ```
 
@@ -61,7 +61,7 @@ the file is deleted and the install step fails instead of running an unverified 
 
 #### Docker
 
-The image is built from the official `php:8.5.13-fpm-alpine3.24` image pinned by digest. Dependencies are installed
+The image is built from the official `php:8.5.14-fpm-alpine3.24` image pinned by digest. Dependencies are installed
 from `composer.lock` at build time, never at container start, and nginx and PHP-FPM both run as the unprivileged
 `www-data` user on port 8080.
 
@@ -128,12 +128,12 @@ php composer.phar lint
 php composer.phar analyse
 ```
 
-To update `composer.lock`, run Composer in the official image (PHP 8.5.12, same extensions as production),
+To update `composer.lock`, run Composer in the official image (PHP 8.5.14, same extensions as production),
 so the lock does not depend on what happens to be installed on your machine:
 
 ```bash
 docker run --rm -it -u "$(id -u):$(id -g)" -v "$PWD:/app" \
-  composer:2.11.1@sha256:8de2184c6de224f4689e8f80ed5f5edaf0030b6b8b7839a22a2bcb6722ac87d0 update
+  composer:2.11.4@sha256:e9b7acaf51666397cca0df2e570b7e1bf01a3bb8154737244025b6e215baaa0e update
 ```
 
 ## JSON mode
